@@ -1013,3 +1013,48 @@ The appropriate scientific status of IMRO v4 is therefore:
 > A transparent, reproducible, two-case exploratory framework with useful early-response physiology and prediction, whose late-response dynamics and mechanistic bifurcation story remain unresolved.
 
 > IMRO v4 目前应定位为：具有可靠早期生理锚点和短时预测价值的透明双病例探索框架；其晚期动力学与分岔机制仍未解决。
+
+---
+
+## 21. IMRO v5 Unified Three-Track & Curved Spectral Submanifold Verification (Version 3.0 Addendum, 2026-12-03) / IMRO v5 全掩码三轨与弯曲谱子流形验证补充报告
+
+> **Status / 状态:** This addendum records the verified **IMRO v5** implementation on the exact same `ds004080` two-case dataset (`sub-ccepAgeUMCU02` 35Y Adult, 3 runs; `sub-ccepAgeUMCU04` 4Y Child, 2 runs; `1,956` SPES pulses), addressing the audit findings of `§20.4` and evaluating all nine decision gates of `§20.8`. For the standalone complete report with full tables and all 10 embedded figures, see [`ccep_imro_v5_2026-12-03/IMRO_V5_TWO_CASE_EXPERIMENTAL_REPORT_2026-12-03.md`](ccep_imro_v5_2026-12-03/IMRO_V5_TWO_CASE_EXPERIMENTAL_REPORT_2026-12-03.md).
+>
+> **状态：** 本节记录在同一批 `ds004080` 双病例 5 个 Run（`1,956` 次 SPES 脉冲）上针对 `§20.4` 全部审计缺陷与 `§20.8` 九大验证门槛完成的 **IMRO v5** 实证结果。完整独立版双病例十图十二表报告见 [`ccep_imro_v5_2026-12-03/IMRO_V5_TWO_CASE_EXPERIMENTAL_REPORT_2026-12-03.md`](ccep_imro_v5_2026-12-03/IMRO_V5_TWO_CASE_EXPERIMENTAL_REPORT_2026-12-03.md)。
+
+### 21.1 Engineering closure & conceptual clarification / 工程闭环与“谱子流形 SSM”正本清源
+
+1. **Full-chain mask immunity & strict three-track separation (`10/10` unit tests passing):**
+   - Pointwise `(trial × channel × time)` validity masks (`trials_valid_tct`) are enforced across N1, F1, covariance, SVD/SFA, curved SSM, response operators, and causal phase-space estimators (`+1e8` masked-sample poisoning drift `= 0.0`).
+   - V4's `35 Hz` slow-filter bug and 2-band envelope averaging are replaced by three strictly isolated causal tracks: **Track A (`< 4.0 Hz` slow signed field, `> 40 dB` rejection at `20 Hz`)**, **Track B (`4–30 Hz` unitary $U(1)$ co-rotating demodulated complex oscillations)**, and **Track C (`5` independent causal log-envelopes: 4 `STAR-Knee` bands + `65–140 Hz` HFA)**.
+2. **Nonlinear Spectral Submanifold (`M9a/M9b`) vs Linear State-Space Model (`M8`):**
+   - IMRO v5 explicitly distinguishes linear latent state-space recursion (`M8`: $z_{t+1}=Az_t+Bu_t,\;\widehat{x}_t=Cz_t$) from Haller–Ponsioen / Cenedese **Nonlinear Spectral Submanifolds** (`M9a/M9b`, $\mathcal{W}(E)$) parameterized as an exact orthogonal graph over the slow SFA tangent space ($V^\top W_2 = 0,\; V^\top W_3 = 0$).
+
+### 21.2 Key quantitative upgrades on the same two-case dataset / 同一批双病例核心定量进展
+
+| Verification Axis / 验证维度 | IMRO v4 Audit Baseline (`§20`) | IMRO v5 Verified Result (`ccep_imro_v5_2026-12-03/`) | Source Table |
+| :--- | :--- | :--- | :--- |
+| **N1 Gold Agreement & Dual Criteria** | `10–100 ms` deepest trough only; non-clustered p-values | Official `ccepData_V2.mat` median abs error **`0.277 ms`** (`94.6% / 89.5%` ≤ 2 ms; `r = 0.773 / 0.929`); Earliest vs Deepest `98.7% / 94.3%`; `500×` site-cluster bootstrap CI for speed–FWHM strictly negative (`[-0.508, -0.350]` / `[-0.392, -0.258]`); delay alignment lifts Top-2 EV `+6.4 / +5.5` pct pts | [`v5_table01`](ccep_imro_v5_2026-12-03/v5_table01_strict_n1_dual_criteria_edges.csv) |
+| **`STAR-Knee` & Co-Rotating Track B** | `STAR-Knee` unused in v4; no co-rotating demodulation | Lorentzian knee `ΔBIC = +109.6` (Adult `18.0 Hz`) / `+85.5` (Child `2.8 Hz`); $U(1)$ demodulation lowers stiffness $\kappa$ to `1.80x / 1.56x`, lifts 40-ms derivative $R^2$ (`14.0% → 38.7%` / `43.6% → 50.0%`), and rescues Child 6-way prediction from **`-43.40%`** real broadband collapse to **`+8.57%` (`p = 0.006`)** | [`v5_table05`](ccep_imro_v5_2026-12-03/v5_table05_six_way_representation_ablation.csv) |
+| **Curved SSM ($\mathcal{W}(E)$) Geometry** | Flat `M0` off-manifold fraction rose post-stim (`§20.4 E`) | Cubic curved SSM significantly lowers held-out off-manifold residuals in **all 6 post-stim stages** (`p <= 0.012`), led by Adult Mid **`-7.97` pct pts (`59.24% → 51.27%`, `p = 0.001`)** and Late **`-5.45` pct pts (`p = 0.001`)**, with no pre-stim overfitting in Adult (`-0.56` pct pts, `p = 0.126`) | [`v5_table06`](ccep_imro_v5_2026-12-03/v5_table06_flat_m0_vs_curved_ssm_residuals.csv) |
+| **`M0–M10` Dual-Track Model Ladder** | Direct linear `M8` unstable; no curved SSM or CTRNN | Track C (5-band envelope): Adult **`M9a +57.98%` / `M9b +57.04%` (`r = 0.323`, `+49.99%` vs `M2b` `p = 0.0005`)** > `M7_v3 (+54.26%)` > `M8 (+52.56%)` > `M10 CTRNN (+37.42%)`; Child **`M9b +18.07%` (`r = 0.131`, `p = 0.0115` vs `M2b`)**. Track A (`<4 Hz`): `M9b` cures `M8 (-47.46%)` collapse (`+8.71%` Adult; **`+14.09%`** Child, `p = 0.0085` vs `M2b`) | [`v5_table02`](ccep_imro_v5_2026-12-03/v5_table02_slow_track_m0_to_m10_ladder.csv), [`v5_table03`](ccep_imro_v5_2026-12-03/v5_table03_envelope_track_m0_to_m10_ladder.csv) |
+| **Horizon-Adaptive Response Operator** | Child Late collapsed to `-20.56% ~ -22.73%` | Empirical-Bayes horizon shrinkage eliminates Child Late collapse (`-22.73% → -2.21%`, 95% CI `[-5.26%, +0.71%]`), lifts Child N1/Mid to **`+11.09% / +11.10%`** (cross-run `+10.44% / +5.25%`), and lifts Adult Mid / `500–750 ms` to **`+4.89% / +7.16%`** (cross-run Mid **`+11.54%`**) | [`v5_table07`](ccep_imro_v5_2026-12-03/v5_table07_horizon_shrinkage_operator_and_reachable.csv), [`v5_table08`](ccep_imro_v5_2026-12-03/v5_table08_continuous_predictability_horizon_curve.csv) |
+| **Zero-Leakage Cross-Track Gating** | Untested | Honest null: strict open-loop pre-stim predicted gating shrinks to `ΔSkill ≈ 0.00%` (phase-rotation surrogate `p = 0.996 / 1.000`) | [`v5_table04`](ccep_imro_v5_2026-12-03/v5_table04_three_track_interpretable_gating.csv) |
+| **Distance-Matched F1 Asymmetry** | Unmatched ROI averages (`§20.4 K`) | `|Δd| <= 5 mm`, same-current `1000×` permutation confirms cross-lobe asymmetry (e.g., Adult `G_front_middle ↔ Supramar +0.256`, `p = 0.001`) alongside symmetric sensorimotor control (`+0.041`, `p = 0.118`) | [`v5_table12`](ccep_imro_v5_2026-12-03/v5_table12_distance_matched_f1_reciprocity.csv) |
+| **Causal Curl, Rank & 1,956-Pulse AD** | Non-causal SG smoothing, scalar quasi-potential, hand-tuned Hopf (`§20.4 G–J`) | Causal curl-to-divergence ratio **`1.22` (Adult) / `0.51` (Child)** retires scalar potential metaphor; `d = 5` subspace angle (`12.86° / 9.92°`) sits at split-half noise floor (`14.69° / 10.16°`); **5-run 1,956-pulse AD scan** finds **`99.90%` (`1,954/1,956`)** pure damped relaxation (`0/968` Adult; `2/988` Child) | [`v5_table09`](ccep_imro_v5_2026-12-03/v5_table09_manifold_rank_and_splithalf_stability.csv), [`v5_table10`](ccep_imro_v5_2026-12-03/v5_table10_five_runs_afterdischarge_scan.csv) |
+
+### 21.3 Selected IMRO v5 visual evidence highlights / V5 核心实证图精选
+
+![IMRO-V5 Curved Spectral Submanifold Curvature and On/Off Dynamics](ccep_imro_v5_2026-12-03/v5_fig05_spectral_submanifold_curvature_and_on_off_dynamics.png)
+
+![IMRO-V5 Dual-Track M0-M10 Model Ladder: Curved SSM vs Linear State-Space M8 and CTRNN](ccep_imro_v5_2026-12-03/v5_fig06_model_ladder_m0_to_m10_ssm_vs_statespace_ctrnn.png)
+
+![IMRO-V5 Reachable Subspace, Horizon-Adaptive Shrinkage Operator, and Nested GP Transfer](ccep_imro_v5_2026-12-03/v5_fig08_reachable_subspace_horizon_and_nested_gp_transfer.png)
+
+![IMRO-V5 Causal Phase-Space Curl Ratio, Rank Stability, and 1,956-Pulse Afterdischarge Scan](ccep_imro_v5_2026-12-03/v5_fig10_causal_phase_space_curl_rank_stability_and_ad_scan.png)
+
+### 21.4 Updated scientific status (IMRO v5) / 修订后的科学定位
+
+> **IMRO v5** upgrades the framework from an audited exploratory prototype into a **mask-immune, three-track causal and curved Spectral Submanifold (`M9a/M9b`) two-case experimental benchmark** (`10/10` unit tests, `1,956` clinical pulses). It quantitatively establishes early white-matter/N1 anchoring, `U(1)` co-rotating oscillatory stabilization, nonlinear spectral submanifold curvature in mid/late recovery, calibrated `15–500 ms` (Adult to `~750 ms`) predictability horizons, distance-matched F1 asymmetry, and `99.90%` damped relaxation across all 5 runs, while transparently retaining its honest null findings (zero open-loop gating gain, late Child floor, jPCA non-rotation) and its `N = 2` boundary ahead of 74-patient hierarchical LOPO validation.
+>
+> **IMRO v5** 将该框架正式升级为经过全链路掩码单测（`10/10`）与 `1,956` 次脉冲全量审计的**双病例三轨因果与非线性弯曲谱子流形（`M9a/M9b`）实证基准**，同时严格守住全部诚实负结果与 `N = 2` 不可跨患者/不可群体发育外推的科学红线；下一阶段将冻结本架构扩展至 74 例 `ds004080` 层级 LOPO 队列。
