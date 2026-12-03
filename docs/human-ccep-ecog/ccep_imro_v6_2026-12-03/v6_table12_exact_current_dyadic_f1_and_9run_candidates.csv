@@ -1,0 +1,10 @@
+﻿subject,run,n_stim_pulses_scanned,algorithmic_sustained_candidate_events,max_top3ch_sustained_rms_ratio,Case,Group
+sub-ccepAgeUMCU02,run-021804,508,0,2.986366787383179,"Adult-1 (sub-02, 35F)",Adult
+sub-ccepAgeUMCU02,run-041421,300,0,3.286799540777434,"Adult-1 (sub-02, 35F)",Adult
+sub-ccepAgeUMCU02,run-041456,160,0,3.1729891096316973,"Adult-1 (sub-02, 35F)",Adult
+sub-ccepAgeUMCU63,run-031624,560,0,3.8853323413844874,"Adult-2 (sub-63, 33F)",Adult
+sub-ccepAgeUMCU63,run-031718,93,0,3.7429847837722634,"Adult-2 (sub-63, 33F)",Adult
+sub-ccepAgeUMCU04,run-031148,694,2,5.726729492100875,"Child-1 (sub-04, 4M)",Child
+sub-ccepAgeUMCU04,run-031252,294,0,3.956009899821815,"Child-1 (sub-04, 4M)",Child
+sub-ccepAgeUMCU67,run-021704,661,0,3.5019770754251973,"Child-2 (sub-67, 6F)",Child
+sub-ccepAgeUMCU67,run-021808,40,0,2.777114968928531,"Child-2 (sub-67, 6F)",Child

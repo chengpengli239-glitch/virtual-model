@@ -5,7 +5,8 @@ clinical single-pulse electrical stimulation.
 
 ## Main reports
 
-- **[IMRO v5 Two-Case Experimental Report (2026-12-03, Latest)](ccep_imro_v5_2026-12-03/IMRO_V5_TWO_CASE_EXPERIMENTAL_REPORT_2026-12-03.md)** — Complete mask-enforced three-track & curved Spectral Submanifold (SSM) two-patient report (`5` runs, `1,956` SPES pulses) with all 10 embedded figures and 12 CSV tables.
+- **[IMRO v6 Four-Case Experimental Report (2026-12-03, Latest)](ccep_imro_v6_2026-12-03/IMRO_V6_FOUR_CASE_EXPERIMENTAL_REPORT_2026-12-03.md)** — Complete `2 Adults × 2 Young Children` (`9` runs, `3,310` pulses) `0–1000 ms` closed-loop `RK4` rollout (`M7-ODE` vs `M9-CSSM` vs `M10-NODE`), `500–1000 ms` causal observer & pre-stimulus resting flow proof, Cross-ROI prediction & explicit Jacobian coupling (`fig11–12`), within-patient Leave-One-Stimulated-ROI-Out (`LOSRO`, `fig13`), and cross-patient few-shot transfer (`13` figures, `21` CSV tables).
+- [IMRO v5 Two-Case Experimental Report (2026-12-03)](ccep_imro_v5_2026-12-03/IMRO_V5_TWO_CASE_EXPERIMENTAL_REPORT_2026-12-03.md) — Mask-enforced three-track & curved Spectral Submanifold (SSM) two-patient report (`5` runs, `1,956` SPES pulses) with 10 figures and 12 CSV tables.
 - [Human CCEP/ECoG Small-Sample Causal Manifold Modeling (Method Contract + v4 Audit + v5 Addendum)](CCEP_ECOG_METHOD_SUMMARY_2026-12-02.md)
 
 The reports cover:
