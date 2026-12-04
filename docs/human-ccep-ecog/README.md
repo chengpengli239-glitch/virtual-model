@@ -6,6 +6,7 @@ clinical single-pulse electrical stimulation.
 ## Main reports
 
 - **[IMRO v6 Four-Case Experimental Report (2026-12-03, Latest)](ccep_imro_v6_2026-12-03/IMRO_V6_FOUR_CASE_EXPERIMENTAL_REPORT_2026-12-03.md)** — Complete `2 Adults × 2 Young Children` (`9` runs, `3,310` pulses) `0–1000 ms` closed-loop `RK4` rollout (`M7-ODE` vs `M9-CSSM` vs `M10-NODE`), `500–1000 ms` causal observer & pre-stimulus resting flow proof, Cross-ROI prediction & explicit Jacobian coupling (`fig11–12`), within-patient Leave-One-Stimulated-ROI-Out (`LOSRO`, `fig13`), and cross-patient few-shot transfer (`13` figures, `21` CSV tables).
+- **[IMRO v6 Accessible Presentation Deck (`IMRO_四病例汇报_v6.pptx`)](ccep_imro_v6_2026-12-03/IMRO_%E5%9B%9B%E7%97%85%E4%BE%8B%E6%B1%87%E6%8A%A5_v6.pptx)** — Editable 16-slide deck with conversational speaker notes, sub-panel walkthroughs for all 13 figures, and explicit negative-result / engineering boundary summaries.
 - [IMRO v5 Two-Case Experimental Report (2026-12-03)](ccep_imro_v5_2026-12-03/IMRO_V5_TWO_CASE_EXPERIMENTAL_REPORT_2026-12-03.md) — Mask-enforced three-track & curved Spectral Submanifold (SSM) two-patient report (`5` runs, `1,956` SPES pulses) with 10 figures and 12 CSV tables.
 - [Human CCEP/ECoG Small-Sample Causal Manifold Modeling (Method Contract + v4 Audit + v5 Addendum)](CCEP_ECOG_METHOD_SUMMARY_2026-12-02.md)
 
@@ -20,7 +21,14 @@ The reports cover:
 
 ## Evidence and outputs
 
-### Current IMRO v5 atlas (`ccep_imro_v5_2026-12-03/`)
+### Latest IMRO v6 four-case atlas (`ccep_imro_v6_2026-12-03/`)
+- [IMRO v6 Four-Case Experimental Report](ccep_imro_v6_2026-12-03/IMRO_V6_FOUR_CASE_EXPERIMENTAL_REPORT_2026-12-03.md)
+- [IMRO v6 Accessible Presentation (`IMRO_四病例汇报_v6.pptx`)](ccep_imro_v6_2026-12-03/IMRO_%E5%9B%9B%E7%97%85%E4%BE%8B%E6%B1%87%E6%8A%A5_v6.pptx)
+- [IMRO v6 Directory Index](ccep_imro_v6_2026-12-03/README.md)
+- Figures: `ccep_imro_v6_2026-12-03/v6_fig01_*` through `v6_fig13_*`
+- Tables: `ccep_imro_v6_2026-12-03/v6_table01_*` through `v6_table17c_*`
+
+### IMRO v5 two-case atlas (`ccep_imro_v5_2026-12-03/`)
 - [IMRO v5 Two-Case Experimental Report](ccep_imro_v5_2026-12-03/IMRO_V5_TWO_CASE_EXPERIMENTAL_REPORT_2026-12-03.md)
 - [IMRO v5 Directory Index](ccep_imro_v5_2026-12-03/README.md)
 - Figures: `ccep_imro_v5_2026-12-03/v5_fig01_*` through `v5_fig10_*`
